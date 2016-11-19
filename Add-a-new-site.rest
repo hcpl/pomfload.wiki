@@ -1,0 +1,40 @@
+Each site in ``sites.json`` has following properties:
+
+* ``aliases`` — list of aliases (optional)
+* ``upload`` — URL for upload (required)
+* ``download`` — template URL which contains ``$result`` inside, where ``$result`` matches the server response regarding to the file location on the server (required)
+* ``file_form_name`` — header for the file form (optional) (default value: ``"files[]"``)
+* ``headers`` — additional headers required by the server (optional)
+* ``response`` — determines the way to retrieve file location from the response (optional) (default value: ``"$json:files[].url"``)
+
+Examples
+--------
+
+pomf.cat
+++++++++
+
+- ``upload`` — https://pomf.cat/upload.php
+- ``download`` — ``https://a.pomf.cat/$result``
+
+What does ``pomfload -s pomf.cat file.txt``:
+
+1. Uploads to https://pomf.cat/upload.php
+2. Gets a JSON response:
+
+.. code-block:: json
+
+    {
+      "files": [
+        {
+          "size": 3110,
+          "url": "nromht.txt",
+          "name": "file.txt",
+          "hash": "052130e3c659d07b86b724ad6a399c43d0e23aee"
+        }
+      ],
+      "success": true
+    }
+
+3. Obtains the file location (``nromht.txt``) via ``files[].url`` JSON query
+4. Builds the download URL by replacing ``$result`` with ``nromht.txt``
+5. Outputs https://a.pomf.cat/nromht.txt
