@@ -1,1 +1,1 @@
-Welcome to the pomfload wiki!
+* [How to add a new site](https://github.com/hcpl/pomfload/wiki/Add-a-new-site)
