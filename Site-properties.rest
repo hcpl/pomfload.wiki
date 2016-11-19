@@ -7,6 +7,11 @@ Each site in ``sites.json`` has following properties:
 * ``headers`` — additional headers required by the server (optional)
 * ``response`` — determines the way to retrieve file location from the response (optional) (default value: ``"$json:files[].url"``)
 
+  Currently supported values are:
+
+  - ``$json:{query}`` — applies the specified query to JSON responses
+  - ``$url`` — currently means "output as is"
+
 Examples
 --------
 
@@ -16,10 +21,10 @@ pomf.cat
 - ``upload`` — https://pomf.cat/upload.php
 - ``download`` — ``https://a.pomf.cat/$result``
 
-What does ``pomfload -s pomf.cat file.txt``:
+What does ``pomfload -s pomf.cat file.txt`` do:
 
-1. Uploads to https://pomf.cat/upload.php
-2. Gets a JSON response:
+1. Uploads to https://pomf.cat/upload.php using default ``file_form_name`` = ``files[]``
+2. Gets a JSON response (pretty-printed here, the actual JSON is minified):
 
 .. code-block:: json
 
@@ -38,3 +43,26 @@ What does ``pomfload -s pomf.cat file.txt``:
 3. Obtains the file location (``nromht.txt``) via ``files[].url`` JSON query
 4. Builds the download URL by replacing ``$result`` with ``nromht.txt``
 5. Outputs https://a.pomf.cat/nromht.txt
+
+catbox.moe
+++++++++++
+
+- aliases — catbox
+- upload — https://catbox.moe/user/api.php
+- download — ``$result``
+- file_form_name — ``fileToUpload``
+- headers — ``reqtype=fileupload``
+- response — ``$url``
+
+What does ``pomfload -s catbox file.txt`` do:
+
+1. Uploads to https://catbox.moe/user/api.php using ``file_form_name`` = ``fileToUpload`` and custom ``reqtype`` = ``fileupload``
+2. Gets a plain text response:
+
+.. code-block::
+
+    https://files.catbox.moe/b9icv4.txt
+
+3. Obtains the file location (``https://files.catbox.moe/b9icv4.txt``) as is
+4. Builds the download URL by replacing ``$result`` with ``b9icv4.txt``
+5. Outputs https://files.catbox.moe/b9icv4.txt
