@@ -1,1 +1,1 @@
-* [How to add a new site](https://github.com/hcpl/pomfload/wiki/Site-properties)
+* [Sites properties](https://github.com/hcpl/pomfload/wiki/Site-properties)
